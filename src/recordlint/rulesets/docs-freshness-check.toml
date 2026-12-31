@@ -1,0 +1,26 @@
+description = "Audit docs inventories for stale owners, old updates, and broken review cadence."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "doc api-auth owner unknown updated 2023 review none"
+passing_example = "doc api-auth owner dx updated 2026 review quarterly"
+
+[[rules]]
+code = "unknown-owner"
+severity = "high"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Doc owner missing"
+fix = "Assign documentation owner"
+
+[[rules]]
+code = "stale-doc"
+severity = "medium"
+pattern = 'updated\s+20(1[0-9]|2[0-4])'
+message = "Doc appears stale"
+fix = "Review and update doc"
+
+[[rules]]
+code = "no-review"
+severity = "low"
+pattern = 'review\s+(none|missing|unknown)'
+message = "Review cadence missing"
+fix = "Add review cadence"

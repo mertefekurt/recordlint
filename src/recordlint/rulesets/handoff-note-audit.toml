@@ -1,0 +1,26 @@
+description = "Check AI-to-human handoff notes for context, owner, and next-step gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "handoff urgent context missing owner unknown next_step none"
+passing_example = "handoff billing issue context invoice mismatch owner billing next_step verify charge id"
+
+[[rules]]
+code = "missing-context"
+severity = "high"
+pattern = '\bcontext\s*(missing|none|null)\b'
+message = "Handoff context is missing"
+fix = "Summarize what happened and what was tried"
+
+[[rules]]
+code = "unknown-owner"
+severity = "medium"
+pattern = '\bowner\s*(unknown|none|null)\b'
+message = "Handoff owner is missing"
+fix = "Route to a named team or queue"
+
+[[rules]]
+code = "missing-next-step"
+severity = "low"
+pattern = '\bnext_step\s*(none|missing|null)\b'
+message = "Next step is missing"
+fix = "Add the recommended next action"

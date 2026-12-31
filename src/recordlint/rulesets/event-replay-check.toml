@@ -1,0 +1,26 @@
+description = "Audit event stream plans for replay, ordering, and schema-version readiness."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "event order.created replay unsupported schema_version missing ordering unknown"
+passing_example = "event order.created replay supported schema_version v2 ordering per aggregate"
+
+[[rules]]
+code = "replay-unsupported"
+severity = "high"
+pattern = '\breplay\s*(unsupported|none|missing)\b'
+message = "Event replay is unsupported"
+fix = "Define replay source and retention window"
+
+[[rules]]
+code = "missing-schema-version"
+severity = "medium"
+pattern = '\bschema_version\s*(missing|none|null)\b'
+message = "Schema version is missing"
+fix = "Version event payloads"
+
+[[rules]]
+code = "unknown-ordering"
+severity = "low"
+pattern = '\bordering\s*(unknown|missing|none)\b'
+message = "Ordering guarantee is unclear"
+fix = "Document ordering key and consumer expectations"

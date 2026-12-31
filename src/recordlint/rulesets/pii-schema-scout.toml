@@ -1,0 +1,26 @@
+description = "Find privacy-sensitive fields in schemas, exports, and data dictionaries."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "customer_email, phone_number, ssn, billing_address"
+passing_example = "account_id, plan_name, created_at, region_code"
+
+[[rules]]
+code = "government-id-field"
+severity = "high"
+pattern = '\b(ssn|social security|passport|national_id|tax_id)\b'
+message = "Government identifier field detected"
+fix = "Require privacy review, masking, and access controls"
+
+[[rules]]
+code = "contact-pii-field"
+severity = "medium"
+pattern = '\b(email|phone|address|full_name|date_of_birth)\b'
+message = "Direct contact or identity field detected"
+fix = "Confirm purpose, retention, and minimization requirements"
+
+[[rules]]
+code = "location-field"
+severity = "low"
+pattern = '\b(ip_address|latitude|longitude|geo|postal_code)\b'
+message = "Location-like field detected"
+fix = "Check whether location precision is necessary"

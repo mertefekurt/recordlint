@@ -1,0 +1,26 @@
+description = "Audit alert rules for noise, missing runbooks, and weak severity."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "alert HighErrors severity warning for 1m runbook missing threshold any"
+passing_example = "alert CheckoutErrors severity page for 10m runbook https://runbooks/checkout"
+
+[[rules]]
+code = "missing-runbook"
+severity = "high"
+pattern = '\b(runbook\s*[:=]\s*(missing|none|null)|runbook missing)\b'
+message = "Paging alert has no runbook"
+fix = "Attach a runbook with diagnosis and rollback steps"
+
+[[rules]]
+code = "short-window"
+severity = "medium"
+pattern = '\b(for|window)\s*[:=]?\s*1m\b'
+message = "Alert window may be too short"
+fix = "Use a longer window or burn-rate style condition"
+
+[[rules]]
+code = "weak-severity"
+severity = "low"
+pattern = '\bseverity\s*[:=]\s*(warn|warning|info)\b'
+message = "Alert severity may be too weak for paging"
+fix = "Check that severity matches user impact"

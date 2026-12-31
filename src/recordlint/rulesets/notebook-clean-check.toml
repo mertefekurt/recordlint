@@ -1,0 +1,26 @@
+description = "Audit notebook files for outputs, hidden state, and risky local paths."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "\"outputs\": [{\"text\": \"secret result\"}], execution_count: 42, /Users/alice/private.csv"
+passing_example = "\"cells\": [{\"cell_type\": \"markdown\", \"source\": \"experiment notes\"}]"
+
+[[rules]]
+code = "committed-output"
+severity = "high"
+pattern = '\"outputs\"\s*:\s*\[\s*\{'
+message = "Notebook output appears to be committed"
+fix = "Clear outputs before review or store artifacts separately"
+
+[[rules]]
+code = "execution-state"
+severity = "medium"
+pattern = 'execution_count\s*[:=]\s*[1-9]'
+message = "Execution count indicates hidden runtime state"
+fix = "Restart and run all cells before sharing"
+
+[[rules]]
+code = "local-path"
+severity = "low"
+pattern = '(/Users/|C:\\\\Users\\\\|/home/).{1,80}'
+message = "Local machine path detected"
+fix = "Replace local paths with project-relative paths or parameters"

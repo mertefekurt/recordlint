@@ -1,0 +1,26 @@
+description = "Estimate vector index footprint and flag capacity risks from planning notes."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "documents 10000000 dimensions 3072 replicas 3 compression none"
+passing_example = "documents 100000 dimensions 768 replicas 1 compression scalar"
+
+[[rules]]
+code = "huge-document-count"
+severity = "high"
+pattern = '\bdocuments\s*(10000000|[2-9][0-9]{7,})\b'
+message = "Document count is very large"
+fix = "Estimate shard count, cost, and ingestion window"
+
+[[rules]]
+code = "large-dimensions"
+severity = "medium"
+pattern = '\bdimensions\s*(3072|4096|8192)\b'
+message = "Embedding dimension is large"
+fix = "Consider smaller embeddings or compression"
+
+[[rules]]
+code = "no-compression"
+severity = "low"
+pattern = '\bcompression\s*(none|missing|null)\b'
+message = "Compression is not configured"
+fix = "Evaluate quantization or scalar compression"

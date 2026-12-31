@@ -1,0 +1,26 @@
+description = "Check mutating API specs for idempotency and retry safety."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "POST /charges creates payment retry allowed idempotency missing"
+passing_example = "POST /charges idempotency-key required retry-safe duplicate returns previous result"
+
+[[rules]]
+code = "missing-idempotency"
+severity = "high"
+pattern = '\bidempotency\s*(key)?\s*(missing|none|required false)\b'
+message = "Mutating endpoint lacks idempotency"
+fix = "Require an idempotency key or documented dedupe behavior"
+
+[[rules]]
+code = "unsafe-retry"
+severity = "medium"
+pattern = '\bretry allowed\b(?!.*retry-safe)'
+message = "Retries are allowed without safety language"
+fix = "Define retry semantics and duplicate handling"
+
+[[rules]]
+code = "post-create"
+severity = "low"
+pattern = '\bPOST\b.{0,80}\b(create|creates|provision|charge)\b'
+message = "Mutating POST endpoint detected"
+fix = "Check whether the endpoint needs idempotency guarantees"

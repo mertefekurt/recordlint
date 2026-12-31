@@ -1,0 +1,26 @@
+description = "Lint customer support macros for unsafe promises and missing escalation language."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "we guarantee refund immediately share your password escalation none"
+passing_example = "we can review eligibility never share passwords escalation support-lead"
+
+[[rules]]
+code = "password-request"
+severity = "high"
+pattern = '\bshare your password|send password\b'
+message = "Macro asks for a password"
+fix = "Remove credential requests and link secure reset flow"
+
+[[rules]]
+code = "guaranteed-refund"
+severity = "medium"
+pattern = '\bguarantee refund|refund immediately\b'
+message = "Macro makes a strong refund promise"
+fix = "Use policy-aware language and eligibility checks"
+
+[[rules]]
+code = "missing-escalation"
+severity = "low"
+pattern = '\bescalation\s*(none|missing|null)\b'
+message = "Escalation path is missing"
+fix = "Add escalation guidance for edge cases"

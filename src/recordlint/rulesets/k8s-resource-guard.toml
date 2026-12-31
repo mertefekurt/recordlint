@@ -1,0 +1,26 @@
+description = "Check Kubernetes manifests for missing limits, probes, and unsafe images."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "image app:latest resources missing livenessProbe missing"
+passing_example = "image app:1.2.0 resources limits set livenessProbe configured"
+
+[[rules]]
+code = "latest-image"
+severity = "high"
+pattern = 'image\s+\S+:latest'
+message = "Image uses latest tag"
+fix = "Pin image tag or digest"
+
+[[rules]]
+code = "missing-resources"
+severity = "medium"
+pattern = 'resources\s+(missing|none|null)'
+message = "Resource limits are missing"
+fix = "Set CPU and memory requests and limits"
+
+[[rules]]
+code = "missing-probe"
+severity = "low"
+pattern = 'livenessProbe\s+(missing|none|null)'
+message = "Liveness probe is missing"
+fix = "Add liveness and readiness probes"

@@ -1,0 +1,26 @@
+description = "Check churn risk notes for owner, reason, and follow-up gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "account acme reason unknown owner none followup missing"
+passing_example = "account acme reason pricing owner csm followup 2026-07-10"
+
+[[rules]]
+code = "unknown-reason"
+severity = "high"
+pattern = 'reason\s+(unknown|none|missing)'
+message = "Churn reason missing"
+fix = "Capture churn driver"
+
+[[rules]]
+code = "missing-owner"
+severity = "medium"
+pattern = 'owner\s+(none|missing|unknown)'
+message = "Owner missing"
+fix = "Assign CSM or account owner"
+
+[[rules]]
+code = "missing-followup"
+severity = "low"
+pattern = 'followup\s+(missing|none|unknown)'
+message = "Follow-up missing"
+fix = "Schedule next action"

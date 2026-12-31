@@ -1,0 +1,26 @@
+description = "Detect label distribution drift notes before retraining or eval comparisons."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "label fraud baseline 2% current 20% drift high"
+passing_example = "label fraud baseline 2% current 2.4% drift low"
+
+[[rules]]
+code = "high-drift"
+severity = "high"
+pattern = 'drift\s+high'
+message = "High label drift reported"
+fix = "Investigate data or labeling change"
+
+[[rules]]
+code = "large-current"
+severity = "medium"
+pattern = 'current\s+(2[0-9]|[3-9][0-9])%'
+message = "Large current class share"
+fix = "Compare with baseline"
+
+[[rules]]
+code = "baseline-missing"
+severity = "low"
+pattern = 'baseline\s+(missing|unknown|none)'
+message = "Baseline missing"
+fix = "Add baseline distribution"

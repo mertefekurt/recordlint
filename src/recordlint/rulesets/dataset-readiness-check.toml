@@ -1,0 +1,26 @@
+description = "Review ML dataset manifests for split, leakage, label, and consent readiness."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "labels unknown train only consent missing leakage possible"
+passing_example = "train validation test splits documented labels reviewed consent recorded"
+
+[[rules]]
+code = "missing-consent"
+severity = "high"
+pattern = '\b(consent missing|license unknown|usage rights unknown)\b'
+message = "Dataset usage rights are unclear"
+fix = "Document license, consent, or approved usage basis"
+
+[[rules]]
+code = "missing-split"
+severity = "medium"
+pattern = '\b(train only|no validation|no test split|split missing)\b'
+message = "Dataset split is incomplete"
+fix = "Create train, validation, and test splits"
+
+[[rules]]
+code = "label-uncertainty"
+severity = "low"
+pattern = '\b(labels unknown|unreviewed labels|weak labels)\b'
+message = "Label quality is uncertain"
+fix = "Record labeling method and review sample quality"

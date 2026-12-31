@@ -1,0 +1,26 @@
+description = "Lint privacy review notes for retention, purpose, and deletion gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "collect user email purpose TBD retention forever deletion not supported"
+passing_example = "collect account email purpose login retention 90 days deletion supported"
+
+[[rules]]
+code = "purpose-tbd"
+severity = "high"
+pattern = '\b(purpose\s*[:=]\s*(tbd|unknown)|purpose tbd)\b'
+message = "Data purpose is unclear"
+fix = "State the specific product purpose for collection"
+
+[[rules]]
+code = "retention-forever"
+severity = "medium"
+pattern = '\b(retention\s*[:=]\s*(forever|indefinite)|no retention limit)\b'
+message = "Retention period is too broad"
+fix = "Define retention window and deletion trigger"
+
+[[rules]]
+code = "deletion-gap"
+severity = "low"
+pattern = '\b(deletion not supported|delete unsupported|no deletion path)\b'
+message = "Deletion path is missing"
+fix = "Document deletion workflow or exception"

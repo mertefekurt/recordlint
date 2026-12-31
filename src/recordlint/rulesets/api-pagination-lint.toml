@@ -1,0 +1,26 @@
+description = "Check list API specs for pagination, limits, and ordering guarantees."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "GET /users returns all users pagination none limit missing order undefined"
+passing_example = "GET /users cursor pagination limit max 100 order created_at desc"
+
+[[rules]]
+code = "no-pagination"
+severity = "high"
+pattern = '\bpagination\s*(none|missing|null)\b|returns all'
+message = "List endpoint lacks pagination"
+fix = "Add cursor or page-based pagination"
+
+[[rules]]
+code = "missing-limit"
+severity = "medium"
+pattern = '\blimit\s*(missing|none|null)\b'
+message = "Limit is missing"
+fix = "Declare default and maximum page sizes"
+
+[[rules]]
+code = "undefined-order"
+severity = "low"
+pattern = '\border\s*(undefined|missing|none)\b'
+message = "Result ordering is undefined"
+fix = "Document stable sort order"

@@ -1,0 +1,26 @@
+description = "Find broad IAM policy statements before cloud access is merged."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "Action * Resource * Effect Allow"
+passing_example = "Action s3:GetObject Resource arn:aws:s3:::reports/* Effect Review"
+
+[[rules]]
+code = "wildcard-action"
+severity = "high"
+pattern = 'Action\s+\*'
+message = "Wildcard action detected"
+fix = "Replace with explicit actions"
+
+[[rules]]
+code = "wildcard-resource"
+severity = "medium"
+pattern = 'Resource\s+\*'
+message = "Wildcard resource detected"
+fix = "Scope resources tightly"
+
+[[rules]]
+code = "allow-effect"
+severity = "low"
+pattern = 'Effect\s+Allow'
+message = "Allow statement present"
+fix = "Verify this allow is required"

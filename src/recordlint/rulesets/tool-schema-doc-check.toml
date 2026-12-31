@@ -1,0 +1,26 @@
+description = "Validate tool schema docs for examples, error cases, and auth notes."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "schema examples missing errors none auth unknown"
+passing_example = "schema examples included errors documented auth oauth"
+
+[[rules]]
+code = "missing-examples"
+severity = "high"
+pattern = 'examples\s+(missing|none|0)'
+message = "Examples missing"
+fix = "Add valid and invalid examples"
+
+[[rules]]
+code = "missing-errors"
+severity = "medium"
+pattern = 'errors\s+(none|missing|unknown)'
+message = "Error cases missing"
+fix = "Document error responses"
+
+[[rules]]
+code = "unknown-auth"
+severity = "low"
+pattern = 'auth\s+(unknown|missing|none)'
+message = "Auth requirements unclear"
+fix = "Document auth requirements"

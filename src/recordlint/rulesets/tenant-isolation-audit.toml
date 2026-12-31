@@ -1,0 +1,26 @@
+description = "Review multi-tenant design notes for isolation and access-control gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "query all accounts tenant_filter missing shared bucket access_test none"
+passing_example = "query accounts tenant_filter required bucket per-tenant access_test cross-tenant denied"
+
+[[rules]]
+code = "missing-tenant-filter"
+severity = "high"
+pattern = '\btenant_filter\s*(missing|none|null)\b'
+message = "Tenant filter is missing"
+fix = "Require tenant predicate on all scoped data access"
+
+[[rules]]
+code = "shared-resource"
+severity = "medium"
+pattern = '\bshared bucket|shared database|shared index\b'
+message = "Shared resource detected"
+fix = "Document isolation controls and access policies"
+
+[[rules]]
+code = "missing-access-test"
+severity = "low"
+pattern = '\baccess_test\s*(none|missing|null)\b'
+message = "Cross-tenant access test is missing"
+fix = "Add tests for denied cross-tenant access"

@@ -1,0 +1,26 @@
+description = "Review query notes for missing indexes and table-scan risks."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "query orders where customer_id table_scan true index missing"
+passing_example = "query orders where customer_id index orders_customer_id_idx"
+
+[[rules]]
+code = "table-scan"
+severity = "high"
+pattern = 'table_scan\s+true'
+message = "Table scan detected"
+fix = "Add or verify suitable index"
+
+[[rules]]
+code = "missing-index"
+severity = "medium"
+pattern = 'index\s+(missing|none|unknown)'
+message = "Index is missing"
+fix = "Create index for filter or join key"
+
+[[rules]]
+code = "large-table"
+severity = "low"
+pattern = 'rows\s+([1-9][0-9]{6,}|millions)'
+message = "Large table mentioned"
+fix = "Estimate query cost"

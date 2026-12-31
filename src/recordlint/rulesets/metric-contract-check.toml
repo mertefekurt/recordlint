@@ -1,0 +1,26 @@
+description = "Validate metric names and event contracts before analytics changes ship."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "event: checkout.failed metric missing owner and unit dollars_total"
+passing_example = "event: checkout_completed owner: analytics unit: count tags: region,plan"
+
+[[rules]]
+code = "missing-owner"
+severity = "high"
+pattern = '\b(missing owner|owner\s*:\s*$|owner\s*:\s*unknown)\b'
+message = "Metric ownership is missing"
+fix = "Assign an owning team before accepting the metric"
+
+[[rules]]
+code = "currency-unit-risk"
+severity = "medium"
+pattern = '\b(dollar|usd|eur|amount|revenue)\b(?!.*\bunit\b)'
+message = "Money metric may not declare units"
+fix = "Declare currency and scale explicitly"
+
+[[rules]]
+code = "high-cardinality-tag"
+severity = "low"
+pattern = '\b(user_id|email|session_id|request_id)\b'
+message = "High-cardinality tag detected"
+fix = "Remove per-user tags or route to logs instead of metrics"

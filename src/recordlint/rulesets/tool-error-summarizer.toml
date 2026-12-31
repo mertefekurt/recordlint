@@ -1,0 +1,26 @@
+description = "Summarize automation tool error logs into retry, auth, timeout, and schema findings."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "tool fetch failed timeout retry exhausted auth denied schema mismatch"
+passing_example = "tool fetch success duration 120ms status ok"
+
+[[rules]]
+code = "auth-denied"
+severity = "high"
+pattern = '\bauth denied|permission denied|401|403\b'
+message = "Authorization failure detected"
+fix = "Check scopes, credentials, and tenant access"
+
+[[rules]]
+code = "timeout"
+severity = "medium"
+pattern = '\btimeout|deadline exceeded\b'
+message = "Timeout failure detected"
+fix = "Review retries, latency budget, and upstream health"
+
+[[rules]]
+code = "schema-mismatch"
+severity = "low"
+pattern = '\bschema mismatch|invalid schema|validation failed\b'
+message = "Schema validation failure detected"
+fix = "Update tool schema or argument generation"

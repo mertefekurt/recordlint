@@ -1,0 +1,26 @@
+description = "Review API workload notes for missing rate limits, retries, and backoff."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "send 10000 requests concurrency: unlimited retry forever no backoff"
+passing_example = "send 1000 requests concurrency 5 retry 3 exponential backoff rate_limit 60/min"
+
+[[rules]]
+code = "unbounded-concurrency"
+severity = "high"
+pattern = '\b(concurrency\s*[:=]\s*(unlimited|none)|parallel unlimited)\b'
+message = "Concurrency is unbounded"
+fix = "Set max concurrency and queue behavior"
+
+[[rules]]
+code = "retry-forever"
+severity = "medium"
+pattern = '\b(retry forever|retries\s*[:=]\s*unlimited)\b'
+message = "Retry policy is unbounded"
+fix = "Use bounded retries with jitter"
+
+[[rules]]
+code = "missing-backoff"
+severity = "low"
+pattern = '\b(no backoff|backoff\s*[:=]\s*(none|missing))\b'
+message = "Backoff is missing"
+fix = "Add exponential backoff and retry-after handling"

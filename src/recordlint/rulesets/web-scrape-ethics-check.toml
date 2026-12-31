@@ -1,0 +1,26 @@
+description = "Review scraping plans for robots, rate limits, and data-use constraints."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "robots unknown rate_limit none personal_data true"
+passing_example = "robots allowed rate_limit 1/sec personal_data false"
+
+[[rules]]
+code = "robots-unknown"
+severity = "high"
+pattern = 'robots\s+(unknown|missing|none)'
+message = "Robots policy unknown"
+fix = "Check robots and terms"
+
+[[rules]]
+code = "no-rate-limit"
+severity = "medium"
+pattern = 'rate_limit\s+(none|missing|unknown)'
+message = "Rate limit missing"
+fix = "Set polite crawl rate"
+
+[[rules]]
+code = "personal-data"
+severity = "low"
+pattern = 'personal_data\s+true'
+message = "Personal data may be scraped"
+fix = "Review privacy basis"

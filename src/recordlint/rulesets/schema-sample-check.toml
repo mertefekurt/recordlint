@@ -1,0 +1,26 @@
+description = "Validate schema examples for placeholder data and missing required samples."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "required field missing example foo bar id 123"
+passing_example = "required field customer_id example cus_123 realistic true"
+
+[[rules]]
+code = "missing-required"
+severity = "high"
+pattern = 'required field missing'
+message = "Required example is missing"
+fix = "Add sample for required field"
+
+[[rules]]
+code = "placeholder-data"
+severity = "medium"
+pattern = '\b(foo|bar|lorem|id 123)\b'
+message = "Placeholder example detected"
+fix = "Use realistic example data"
+
+[[rules]]
+code = "unrealistic-flag"
+severity = "low"
+pattern = 'realistic\s+false'
+message = "Example marked unrealistic"
+fix = "Replace with representative sample"

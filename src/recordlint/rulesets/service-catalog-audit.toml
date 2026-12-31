@@ -1,0 +1,26 @@
+description = "Audit service catalog entries for ownership, tier, runbook, and dependency gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "service checkout owner: unknown tier: missing runbook: none dependency payments"
+passing_example = "service checkout owner commerce tier 1 runbook https://runbooks/checkout dependency payments"
+
+[[rules]]
+code = "unknown-owner"
+severity = "high"
+pattern = '\bowner\s*[:=]\s*(unknown|none|null)\b'
+message = "Service owner is missing"
+fix = "Assign an accountable owning team"
+
+[[rules]]
+code = "missing-tier"
+severity = "medium"
+pattern = '\b(tier\s*[:=]\s*(missing|none|null)|tier missing)\b'
+message = "Service tier is missing"
+fix = "Declare criticality tier for operations"
+
+[[rules]]
+code = "missing-runbook"
+severity = "low"
+pattern = '\brunbook\s*[:=]\s*(none|null|missing)\b'
+message = "Service runbook is missing"
+fix = "Attach a runbook for incident response"

@@ -1,0 +1,26 @@
+description = "Find retrieval logs with empty hits, weak scores, and missing source metadata."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "query password reset hits: 0 top_score: 0.12 source: missing"
+passing_example = "query password reset hits 5 top_score 0.82 source docs/password.md"
+
+[[rules]]
+code = "empty-retrieval"
+severity = "high"
+pattern = '\b(hits\s*[:=]\s*0|no documents|empty retrieval)\b'
+message = "Retrieval returned no documents"
+fix = "Add coverage or route query to fallback handling"
+
+[[rules]]
+code = "low-top-score"
+severity = "medium"
+pattern = '\b(top_score|score)\s*[:=]\s*0\.[01][0-9]\b'
+message = "Top retrieval score appears weak"
+fix = "Review chunking, query rewriting, or index freshness"
+
+[[rules]]
+code = "missing-source"
+severity = "low"
+pattern = '\b(source\s*[:=]\s*(missing|none|null)|citation missing)\b'
+message = "Source metadata is missing"
+fix = "Persist source URI or document identifier with each hit"

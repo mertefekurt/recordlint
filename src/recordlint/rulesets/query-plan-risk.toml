@@ -1,0 +1,26 @@
+description = "Flag risky database query plans from explain-plan notes."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "nested_loop huge sort disk seq_scan true"
+passing_example = "index_scan true rows 120 sort memory"
+
+[[rules]]
+code = "seq-scan"
+severity = "high"
+pattern = 'seq_scan\s+true'
+message = "Sequential scan detected"
+fix = "Review indexes and predicates"
+
+[[rules]]
+code = "disk-sort"
+severity = "medium"
+pattern = 'sort\s+disk'
+message = "Disk sort detected"
+fix = "Add index or raise work memory intentionally"
+
+[[rules]]
+code = "huge-loop"
+severity = "low"
+pattern = 'nested_loop\s+huge'
+message = "Large nested loop detected"
+fix = "Check join order and cardinality"

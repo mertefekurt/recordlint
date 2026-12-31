@@ -1,0 +1,26 @@
+description = "Check integration retry contracts for jitter, bounds, and status filters."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "retry unlimited jitter none status all"
+passing_example = "retry 3 jitter full status 429,503"
+
+[[rules]]
+code = "unlimited-retry"
+severity = "high"
+pattern = 'retry\s+unlimited|retries\s+unlimited'
+message = "Retry count is unbounded"
+fix = "Use bounded retries"
+
+[[rules]]
+code = "missing-jitter"
+severity = "medium"
+pattern = 'jitter\s+(none|missing|unknown)'
+message = "Jitter is missing"
+fix = "Add jitter to backoff"
+
+[[rules]]
+code = "all-statuses"
+severity = "low"
+pattern = 'status\s+all'
+message = "All statuses are retried"
+fix = "Retry only safe transient statuses"

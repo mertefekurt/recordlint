@@ -1,0 +1,26 @@
+description = "Audit dataset license notes for usage rights, attribution, and commercial limits."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "license unknown attribution missing commercial unknown"
+passing_example = "license cc-by attribution required commercial allowed"
+
+[[rules]]
+code = "unknown-license"
+severity = "high"
+pattern = 'license\s+(unknown|missing|none)'
+message = "Dataset license unknown"
+fix = "Resolve license before use"
+
+[[rules]]
+code = "missing-attribution"
+severity = "medium"
+pattern = 'attribution\s+(missing|none|unknown)'
+message = "Attribution requirements missing"
+fix = "Document attribution"
+
+[[rules]]
+code = "commercial-unknown"
+severity = "low"
+pattern = 'commercial\s+unknown'
+message = "Commercial use unclear"
+fix = "Check commercial rights"

@@ -1,0 +1,26 @@
+description = "Audit cookie consent configs for tracking, expiry, and opt-out gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "cookie analytics_id category tracking consent none expiry 5 years optout missing"
+passing_example = "cookie analytics_id category analytics consent required expiry 180 days optout supported"
+
+[[rules]]
+code = "tracking-without-consent"
+severity = "high"
+pattern = '\btracking\b.{0,60}\bconsent\s*(none|missing|null)\b'
+message = "Tracking cookie lacks consent"
+fix = "Require consent before setting tracking cookies"
+
+[[rules]]
+code = "long-expiry"
+severity = "medium"
+pattern = '\bexpiry\s*(5 years|10 years|forever|never)\b'
+message = "Cookie expiry is very long"
+fix = "Reduce expiry or justify retention"
+
+[[rules]]
+code = "missing-optout"
+severity = "low"
+pattern = '\boptout\s*(missing|none|null)\b'
+message = "Opt-out path is missing"
+fix = "Document user opt-out behavior"

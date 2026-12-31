@@ -1,0 +1,26 @@
+description = "Lint transactional email templates for unsafe links and missing unsubscribe language."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "reset password link http://example.com unsubscribe missing support none"
+passing_example = "reset password link https://example.com unsubscribe included support help@example.com"
+
+[[rules]]
+code = "insecure-link"
+severity = "high"
+pattern = 'http://'
+message = "Insecure link detected"
+fix = "Use HTTPS links"
+
+[[rules]]
+code = "missing-unsubscribe"
+severity = "medium"
+pattern = 'unsubscribe\s+(missing|none|unknown)'
+message = "Unsubscribe language missing"
+fix = "Add unsubscribe where required"
+
+[[rules]]
+code = "missing-support"
+severity = "low"
+pattern = 'support\s+(none|missing|unknown)'
+message = "Support contact missing"
+fix = "Add support contact"

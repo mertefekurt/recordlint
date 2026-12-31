@@ -1,0 +1,26 @@
+description = "Estimate embedding job notes for batch size, retry, and cost cap gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "documents 5000000 batch_size unknown cost_cap none retry forever"
+passing_example = "documents 50000 batch_size 100 cost_cap 200 retry 3"
+
+[[rules]]
+code = "huge-documents"
+severity = "high"
+pattern = 'documents\s+[5-9][0-9]{6,}'
+message = "Large embedding job detected"
+fix = "Estimate cost before run"
+
+[[rules]]
+code = "missing-cost-cap"
+severity = "medium"
+pattern = 'cost_cap\s+(none|missing|unknown)'
+message = "Cost cap missing"
+fix = "Set budget limit"
+
+[[rules]]
+code = "retry-forever"
+severity = "low"
+pattern = 'retry\s+forever'
+message = "Retry is unbounded"
+fix = "Use bounded retries"

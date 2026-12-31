@@ -1,0 +1,26 @@
+description = "Check sales call notes for missing next step, decision maker, and timeline."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "decision_maker unknown next_step none timeline missing"
+passing_example = "decision_maker CTO next_step send proposal timeline 2w"
+
+[[rules]]
+code = "unknown-decision-maker"
+severity = "high"
+pattern = 'decision_maker\s+(unknown|none|missing)'
+message = "Decision maker missing"
+fix = "Identify buyer or sponsor"
+
+[[rules]]
+code = "missing-next-step"
+severity = "medium"
+pattern = 'next_step\s+(none|missing|unknown)'
+message = "Next step missing"
+fix = "Record concrete follow-up"
+
+[[rules]]
+code = "missing-timeline"
+severity = "low"
+pattern = 'timeline\s+(missing|none|unknown)'
+message = "Timeline missing"
+fix = "Capture buying timeline"

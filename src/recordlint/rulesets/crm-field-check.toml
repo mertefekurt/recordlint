@@ -1,0 +1,26 @@
+description = "Audit CRM fields for PII, ownership, and stale custom fields."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "field personal_email pii true owner unknown last_used 2023"
+passing_example = "field plan_name pii false owner salesops last_used 2026"
+
+[[rules]]
+code = "pii-field"
+severity = "high"
+pattern = 'pii\s+true'
+message = "PII field detected"
+fix = "Review access and retention"
+
+[[rules]]
+code = "unknown-owner"
+severity = "medium"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Field owner missing"
+fix = "Assign owner"
+
+[[rules]]
+code = "stale-field"
+severity = "low"
+pattern = 'last_used\s+20(1[0-9]|2[0-4])'
+message = "Field may be stale"
+fix = "Archive or confirm need"

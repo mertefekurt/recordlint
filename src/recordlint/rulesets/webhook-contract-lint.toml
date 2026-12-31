@@ -1,0 +1,26 @@
+description = "Lint webhook contracts for idempotency, signatures, and retry semantics."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "webhook invoice.created signature: none retry forever idempotency: missing"
+passing_example = "webhook invoice.created signature hmac-sha256 retries 3 idempotency event_id"
+
+[[rules]]
+code = "missing-signature"
+severity = "high"
+pattern = '\bsignature\s*[:=]\s*(none|null|missing)\b'
+message = "Webhook signature is missing"
+fix = "Require HMAC or equivalent request signing"
+
+[[rules]]
+code = "missing-idempotency"
+severity = "medium"
+pattern = '\bidempotency\s*[:=]\s*(missing|none|null)\b'
+message = "Idempotency key is missing"
+fix = "Declare event ID and deduplication window"
+
+[[rules]]
+code = "unbounded-retry"
+severity = "low"
+pattern = '\b(retry forever|retries\s*[:=]\s*unlimited)\b'
+message = "Retry behavior is unbounded"
+fix = "Set retry count, schedule, and dead-letter behavior"

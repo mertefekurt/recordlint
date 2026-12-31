@@ -1,0 +1,26 @@
+description = "Review SQL migration notes for destructive operations and rollout gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "ALTER TABLE users DROP COLUMN legacy_id; rollback missing; transaction none"
+passing_example = "ADD COLUMN display_name nullable; backfill batched; rollback documented"
+
+[[rules]]
+code = "drop-operation"
+severity = "high"
+pattern = '\b(drop table|drop column|truncate)\b'
+message = "Destructive migration operation detected"
+fix = "Use expand-contract rollout and verify backups before deploy"
+
+[[rules]]
+code = "missing-rollback"
+severity = "medium"
+pattern = '\brollback\s*(missing|none|not planned)\b'
+message = "Rollback plan is missing"
+fix = "Add rollback or recovery steps to the migration plan"
+
+[[rules]]
+code = "no-transaction"
+severity = "low"
+pattern = '\btransaction\s*(none|disabled|missing)\b'
+message = "Transaction behavior is unclear"
+fix = "State whether the migration can run transactionally"

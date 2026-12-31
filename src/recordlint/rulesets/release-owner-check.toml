@@ -1,0 +1,26 @@
+description = "Audit release ownership notes for decision maker, backup, and approval evidence."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "release owner unknown backup none approval missing"
+passing_example = "release owner platform backup sre approval CAB-42"
+
+[[rules]]
+code = "unknown-owner"
+severity = "high"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Release owner missing"
+fix = "Assign release owner"
+
+[[rules]]
+code = "missing-backup"
+severity = "medium"
+pattern = 'backup\s+(none|missing|unknown)'
+message = "Backup missing"
+fix = "Assign backup owner"
+
+[[rules]]
+code = "missing-approval"
+severity = "low"
+pattern = 'approval\s+(missing|none|unknown)'
+message = "Approval missing"
+fix = "Record approval evidence"

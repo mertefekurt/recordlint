@@ -1,0 +1,26 @@
+description = "Check onboarding task lists for environment, test, and rollback coverage."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "setup env missing test command missing rollback none"
+passing_example = "setup env documented test command pytest rollback git revert"
+
+[[rules]]
+code = "missing-env"
+severity = "high"
+pattern = 'env\s+(missing|none|unknown)'
+message = "Environment setup missing"
+fix = "Document environment setup"
+
+[[rules]]
+code = "missing-test-command"
+severity = "medium"
+pattern = 'test command\s+(missing|none|unknown)'
+message = "Test command missing"
+fix = "Add verification command"
+
+[[rules]]
+code = "missing-rollback"
+severity = "low"
+pattern = 'rollback\s+(none|missing|unknown)'
+message = "Rollback note missing"
+fix = "Add recovery step"

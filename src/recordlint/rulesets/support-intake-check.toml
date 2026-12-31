@@ -1,0 +1,26 @@
+description = "Lint support intake forms for priority, reproduction, and account fields."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "priority missing repro none account_id unknown"
+passing_example = "priority p2 repro steps account_id acct_123"
+
+[[rules]]
+code = "missing-priority"
+severity = "high"
+pattern = 'priority\s+(missing|none|unknown)'
+message = "Priority field missing"
+fix = "Add priority field"
+
+[[rules]]
+code = "missing-repro"
+severity = "medium"
+pattern = 'repro\s+(none|missing|unknown)'
+message = "Reproduction steps missing"
+fix = "Request repro details"
+
+[[rules]]
+code = "unknown-account"
+severity = "low"
+pattern = 'account_id\s+(unknown|missing|none)'
+message = "Account identifier missing"
+fix = "Capture account identifier"

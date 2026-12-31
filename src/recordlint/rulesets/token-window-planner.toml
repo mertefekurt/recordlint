@@ -1,0 +1,26 @@
+description = "Audit LLM prompt assembly plans for token budget and truncation risk."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "context_window 8192 input_tokens: 8100 reserved_output: 0 truncation: none"
+passing_example = "context_window 8192 input_tokens 5200 reserved_output 1200 truncation oldest_context"
+
+[[rules]]
+code = "no-output-reserve"
+severity = "high"
+pattern = '\breserved_output\s*[:=]\s*0\b'
+message = "No output token reserve is declared"
+fix = "Reserve output tokens before adding context"
+
+[[rules]]
+code = "missing-truncation"
+severity = "medium"
+pattern = '\btruncation\s*[:=]\s*(none|missing|null)\b'
+message = "Truncation policy is missing"
+fix = "Define deterministic truncation or retrieval cutoff behavior"
+
+[[rules]]
+code = "near-window-limit"
+severity = "low"
+pattern = '\binput_tokens\s*[:=]\s*(8[0-9]{3}|9[0-9]{3}|1[0-9]{4})\b'
+message = "Input token count is close to common context limits"
+fix = "Add budget checks and telemetry before production"

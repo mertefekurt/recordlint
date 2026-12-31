@@ -1,0 +1,26 @@
+description = "Audit agent memory configs for retention, scope, and PII risks."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "memory store enabled retention forever pii true scope global"
+passing_example = "memory store enabled retention 30d pii false scope tenant"
+
+[[rules]]
+code = "retention-forever"
+severity = "high"
+pattern = '\bretention\s*(forever|indefinite|never expires)\b'
+message = "Memory retention is unbounded"
+fix = "Set a retention period and deletion workflow"
+
+[[rules]]
+code = "pii-memory"
+severity = "medium"
+pattern = '\bpii\s*true\b'
+message = "Memory may store PII"
+fix = "Add minimization, encryption, and review controls"
+
+[[rules]]
+code = "global-scope"
+severity = "low"
+pattern = '\bscope\s*global\b'
+message = "Memory scope is global"
+fix = "Use tenant or user isolation for memory"

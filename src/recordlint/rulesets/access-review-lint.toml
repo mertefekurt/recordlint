@@ -1,0 +1,26 @@
+description = "Lint access review exports for stale admins and missing justification."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "user admin last_seen 2024 justification missing"
+passing_example = "user viewer last_seen 2026 justification support access"
+
+[[rules]]
+code = "stale-admin"
+severity = "high"
+pattern = 'admin.{0,40}last_seen\s+20(1[0-9]|2[0-4])'
+message = "Stale admin access detected"
+fix = "Remove or reapprove privileged access"
+
+[[rules]]
+code = "missing-justification"
+severity = "medium"
+pattern = 'justification\s+(missing|none|unknown)'
+message = "Access justification is missing"
+fix = "Record business reason"
+
+[[rules]]
+code = "broad-role"
+severity = "low"
+pattern = '\b(admin|owner|superuser)\b'
+message = "Broad role detected"
+fix = "Check least privilege"

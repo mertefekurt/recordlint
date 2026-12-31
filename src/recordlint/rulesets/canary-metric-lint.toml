@@ -1,0 +1,26 @@
+description = "Check canary rollout plans for metric, threshold, and rollback gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "canary metric missing threshold none rollback unknown"
+passing_example = "canary metric error_rate threshold 2% rollback documented"
+
+[[rules]]
+code = "missing-metric"
+severity = "high"
+pattern = 'metric\s+(missing|none|unknown)'
+message = "Canary metric is missing"
+fix = "Choose a user-impact metric"
+
+[[rules]]
+code = "missing-threshold"
+severity = "medium"
+pattern = 'threshold\s+(none|missing|unknown)'
+message = "Canary threshold is unclear"
+fix = "Define stop or rollback threshold"
+
+[[rules]]
+code = "unknown-rollback"
+severity = "low"
+pattern = 'rollback\s+(unknown|missing|none)'
+message = "Rollback is unclear"
+fix = "Link rollback command or runbook"

@@ -1,0 +1,26 @@
+description = "Check incident impact notes for missing users, duration, and revenue context."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "impact many users duration unknown revenue unknown severity high"
+passing_example = "impact 420 users duration 37m revenue_estimate 1200 severity high"
+
+[[rules]]
+code = "vague-users"
+severity = "high"
+pattern = '\bmany users\b|\busers\s*unknown\b'
+message = "Affected users are vague"
+fix = "Estimate affected user or tenant count"
+
+[[rules]]
+code = "unknown-duration"
+severity = "medium"
+pattern = '\bduration\s*(unknown|missing|null)\b'
+message = "Incident duration is missing"
+fix = "Record detection, mitigation, and recovery timestamps"
+
+[[rules]]
+code = "unknown-revenue"
+severity = "low"
+pattern = '\brevenue\s*(unknown|missing|null)\b'
+message = "Revenue impact is missing"
+fix = "Estimate or explicitly mark not applicable"

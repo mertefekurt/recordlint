@@ -1,0 +1,26 @@
+description = "Check evaluation rubrics for vague criteria, weights, and examples."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "criteria vague weights missing examples none"
+passing_example = "criteria groundedness weights 40 examples included"
+
+[[rules]]
+code = "vague-criteria"
+severity = "high"
+pattern = 'criteria\s+vague'
+message = "Criteria are vague"
+fix = "Make rubric criteria measurable"
+
+[[rules]]
+code = "missing-weights"
+severity = "medium"
+pattern = 'weights\s+(missing|none|unknown)'
+message = "Weights missing"
+fix = "Assign scoring weights"
+
+[[rules]]
+code = "missing-examples"
+severity = "low"
+pattern = 'examples\s+(none|missing|0)'
+message = "Examples missing"
+fix = "Add scoring examples"

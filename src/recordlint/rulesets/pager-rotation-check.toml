@@ -1,0 +1,26 @@
+description = "Audit on-call rotations for gaps, overloaded owners, and missing backups."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "primary alice backup none coverage gap weekend"
+passing_example = "primary alice backup bob coverage full"
+
+[[rules]]
+code = "missing-backup"
+severity = "high"
+pattern = 'backup\s+(none|missing|unknown)'
+message = "Backup is missing"
+fix = "Assign secondary on-call"
+
+[[rules]]
+code = "coverage-gap"
+severity = "medium"
+pattern = 'coverage\s+gap'
+message = "Coverage gap detected"
+fix = "Fill uncovered interval"
+
+[[rules]]
+code = "overloaded-owner"
+severity = "low"
+pattern = 'overloaded\s+true'
+message = "Owner may be overloaded"
+fix = "Rebalance schedule"

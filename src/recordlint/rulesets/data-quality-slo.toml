@@ -1,0 +1,26 @@
+description = "Check data quality SLO manifests for freshness, completeness, and owner fields."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "freshness missing completeness unknown owner none"
+passing_example = "freshness 24h completeness 99.5 owner analytics"
+
+[[rules]]
+code = "missing-freshness"
+severity = "high"
+pattern = 'freshness\s+(missing|none|unknown)'
+message = "Freshness SLO missing"
+fix = "Define freshness target"
+
+[[rules]]
+code = "unknown-completeness"
+severity = "medium"
+pattern = 'completeness\s+(unknown|missing|none)'
+message = "Completeness SLO missing"
+fix = "Define completeness target"
+
+[[rules]]
+code = "ownerless-slo"
+severity = "low"
+pattern = 'owner\s+(none|unknown|missing)'
+message = "SLO owner missing"
+fix = "Assign owner"

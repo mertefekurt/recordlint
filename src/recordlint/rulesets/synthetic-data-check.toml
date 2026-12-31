@@ -1,0 +1,26 @@
+description = "Audit synthetic data plans for leakage, label balance, and privacy claims."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "synthetic from production leakage possible balance unknown privacy unchecked"
+passing_example = "synthetic generated from schema leakage none balance reviewed privacy checked"
+
+[[rules]]
+code = "leakage-possible"
+severity = "high"
+pattern = 'leakage\s+possible'
+message = "Synthetic data leakage risk"
+fix = "Run nearest-neighbor and privacy checks"
+
+[[rules]]
+code = "unknown-balance"
+severity = "medium"
+pattern = 'balance\s+(unknown|missing|none)'
+message = "Class balance unclear"
+fix = "Report label distribution"
+
+[[rules]]
+code = "privacy-unchecked"
+severity = "low"
+pattern = 'privacy\s+unchecked'
+message = "Privacy checks missing"
+fix = "Document privacy validation"

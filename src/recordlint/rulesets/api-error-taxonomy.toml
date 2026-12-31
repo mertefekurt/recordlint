@@ -1,0 +1,26 @@
+description = "Lint API error taxonomies for ambiguous codes and missing retry guidance."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "error UNKNOWN retry unknown http 500 message ambiguous"
+passing_example = "error RATE_LIMIT retry after http 429 message clear"
+
+[[rules]]
+code = "unknown-error"
+severity = "high"
+pattern = 'error\s+UNKNOWN'
+message = "Unknown error code detected"
+fix = "Replace with specific error code"
+
+[[rules]]
+code = "unknown-retry"
+severity = "medium"
+pattern = 'retry\s+unknown'
+message = "Retry guidance missing"
+fix = "Document retry behavior"
+
+[[rules]]
+code = "ambiguous-message"
+severity = "low"
+pattern = 'ambiguous'
+message = "Message is ambiguous"
+fix = "Make message actionable"

@@ -1,0 +1,26 @@
+description = "Check build artifact retention policies for expiry, owner, and sensitive output risks."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "artifact logs retention forever owner unknown secrets possible"
+passing_example = "artifact logs retention 14d owner devex secrets none"
+
+[[rules]]
+code = "retention-forever"
+severity = "high"
+pattern = 'retention\s+forever'
+message = "Artifact retention is unbounded"
+fix = "Set retention window"
+
+[[rules]]
+code = "unknown-owner"
+severity = "medium"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Artifact owner missing"
+fix = "Assign artifact owner"
+
+[[rules]]
+code = "secrets-possible"
+severity = "low"
+pattern = 'secrets\s+possible'
+message = "Secrets may be in artifacts"
+fix = "Scan and redact artifacts"

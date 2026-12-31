@@ -1,0 +1,26 @@
+description = "Audit Helm values for insecure defaults and missing production overrides."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "replicaCount 1 ingress tls false adminPassword changeme"
+passing_example = "replicaCount 3 ingress tls true secret existingSecret"
+
+[[rules]]
+code = "default-password"
+severity = "high"
+pattern = '(adminPassword|password)\s+(changeme|admin|password)'
+message = "Default password detected"
+fix = "Use a secret reference"
+
+[[rules]]
+code = "tls-disabled"
+severity = "medium"
+pattern = 'tls\s+false'
+message = "TLS is disabled"
+fix = "Enable TLS for ingress"
+
+[[rules]]
+code = "single-replica"
+severity = "low"
+pattern = 'replicaCount\s+1'
+message = "Single replica configured"
+fix = "Confirm availability requirements"

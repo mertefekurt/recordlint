@@ -1,0 +1,26 @@
+description = "Lint API endpoint contracts for timeout, deadline, and cancellation gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "endpoint /export timeout none deadline missing cancellation unknown"
+passing_example = "endpoint /export timeout 30s deadline 35s cancellation supported"
+
+[[rules]]
+code = "missing-timeout"
+severity = "high"
+pattern = 'timeout\s+(none|missing|unknown)'
+message = "Timeout is missing"
+fix = "Set endpoint timeout"
+
+[[rules]]
+code = "missing-deadline"
+severity = "medium"
+pattern = 'deadline\s+(missing|none|unknown)'
+message = "Deadline is missing"
+fix = "Propagate request deadline"
+
+[[rules]]
+code = "unknown-cancel"
+severity = "low"
+pattern = 'cancellation\s+(unknown|missing|none)'
+message = "Cancellation behavior unclear"
+fix = "Document cancellation semantics"

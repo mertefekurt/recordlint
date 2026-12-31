@@ -1,0 +1,26 @@
+description = "Audit LLM evaluation result exports for gaps, weak judges, and missing rationales."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "case 42 score pass judge: unknown rationale: missing skipped false"
+passing_example = "case 42 score pass judge rubric-v2 rationale grounded answer checked"
+
+[[rules]]
+code = "unknown-judge"
+severity = "high"
+pattern = '\bjudge\s*[:=]\s*(unknown|none|null)\b'
+message = "Judge identity is missing"
+fix = "Record judge version, model, or rubric name"
+
+[[rules]]
+code = "missing-rationale"
+severity = "medium"
+pattern = '\b(rationale\s*[:=]\s*(missing|none|null)|rationale missing)\b'
+message = "Judge rationale is missing"
+fix = "Store concise rationale for auditability"
+
+[[rules]]
+code = "skipped-case"
+severity = "low"
+pattern = '\b(skipped\s*[:=]\s*true|status\s*[:=]\s*skipped)\b'
+message = "Eval case was skipped"
+fix = "Track skipped cases separately from passing cases"

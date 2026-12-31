@@ -1,0 +1,26 @@
+description = "Audit agent state schemas for persistence, reset, and user isolation risks."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "state persistent reset none user_isolation missing"
+passing_example = "state session reset supported user_isolation tenant"
+
+[[rules]]
+code = "persistent-state"
+severity = "high"
+pattern = 'state\s+persistent'
+message = "Persistent state detected"
+fix = "Review retention and deletion"
+
+[[rules]]
+code = "missing-reset"
+severity = "medium"
+pattern = 'reset\s+(none|missing|unknown)'
+message = "Reset behavior missing"
+fix = "Add state reset path"
+
+[[rules]]
+code = "missing-isolation"
+severity = "low"
+pattern = 'user_isolation\s+(missing|none|unknown)'
+message = "User isolation unclear"
+fix = "Scope state by user or tenant"

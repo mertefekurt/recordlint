@@ -1,0 +1,26 @@
+description = "Validate product telemetry specs for event name, properties, and privacy review."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "event name missing properties none privacy unchecked"
+passing_example = "event name checkout_completed properties plan,region privacy reviewed"
+
+[[rules]]
+code = "missing-event-name"
+severity = "high"
+pattern = 'event name\s+(missing|none|unknown)'
+message = "Event name missing"
+fix = "Define stable event name"
+
+[[rules]]
+code = "missing-properties"
+severity = "medium"
+pattern = 'properties\s+(none|missing|unknown)'
+message = "Properties missing"
+fix = "Declare event properties"
+
+[[rules]]
+code = "privacy-unchecked"
+severity = "low"
+pattern = 'privacy\s+unchecked'
+message = "Privacy review missing"
+fix = "Review privacy impact"

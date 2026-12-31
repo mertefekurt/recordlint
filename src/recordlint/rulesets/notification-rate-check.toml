@@ -1,0 +1,26 @@
+description = "Audit notification plans for rate limits, quiet hours, and opt-out controls."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "push alerts rate_limit none quiet_hours missing optout none"
+passing_example = "push alerts rate_limit 3/day quiet_hours enabled optout supported"
+
+[[rules]]
+code = "no-rate-limit"
+severity = "high"
+pattern = 'rate_limit\s+(none|missing|unknown)'
+message = "Rate limit missing"
+fix = "Define max notifications"
+
+[[rules]]
+code = "missing-quiet-hours"
+severity = "medium"
+pattern = 'quiet_hours\s+(missing|none|unknown)'
+message = "Quiet hours missing"
+fix = "Respect local quiet hours"
+
+[[rules]]
+code = "missing-optout"
+severity = "low"
+pattern = 'optout\s+(none|missing|unknown)'
+message = "Opt-out missing"
+fix = "Provide opt-out control"

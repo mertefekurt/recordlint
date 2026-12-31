@@ -1,0 +1,26 @@
+description = "Review status page updates for timestamps, scope, and next-update promises."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "degraded service time missing scope unknown next_update none"
+passing_example = "degraded checkout time 10:30Z scope EU next_update 11:00Z"
+
+[[rules]]
+code = "missing-time"
+severity = "high"
+pattern = 'time\s+(missing|none|unknown)'
+message = "Timestamp is missing"
+fix = "Include event timestamp"
+
+[[rules]]
+code = "unknown-scope"
+severity = "medium"
+pattern = 'scope\s+(unknown|none|missing)'
+message = "Scope is unclear"
+fix = "State affected region or product"
+
+[[rules]]
+code = "no-next-update"
+severity = "low"
+pattern = 'next_update\s+(none|missing|unknown)'
+message = "Next update time missing"
+fix = "Promise next communication time"

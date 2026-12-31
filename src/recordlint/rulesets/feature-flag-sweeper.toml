@@ -1,0 +1,26 @@
+description = "Find stale and risky feature flags in config inventories."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "flag old_checkout enabled true created 2023 owner unknown permanent"
+passing_example = "flag new_search rollout 10 owner product expires 2026-09-01"
+
+[[rules]]
+code = "ownerless-flag"
+severity = "high"
+pattern = '\b(owner\s*[:=]\s*(unknown|none|null)|owner unknown)\b'
+message = "Feature flag has no owner"
+fix = "Assign a responsible owner before rollout"
+
+[[rules]]
+code = "permanent-flag"
+severity = "medium"
+pattern = '\b(permanent|no expiry|expires\s*[:=]\s*(none|null))\b'
+message = "Flag has no cleanup date"
+fix = "Add an expiry date or removal ticket"
+
+[[rules]]
+code = "global-enabled"
+severity = "low"
+pattern = '\b(enabled\s*[:=]\s*true|rollout\s*[:=]\s*100)\b'
+message = "Flag appears globally enabled"
+fix = "Confirm whether the flag can be removed"

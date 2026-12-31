@@ -1,0 +1,26 @@
+description = "Audit SDK examples for hardcoded keys, missing errors, and outdated imports."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "api_key sk_live_123 error handling missing old_import true"
+passing_example = "api_key env MY_API_KEY try except current_import true"
+
+[[rules]]
+code = "hardcoded-key"
+severity = "high"
+pattern = 'sk_live_|(?<![A-Za-z0-9_])api_key\s+(?!env\b)[A-Za-z0-9_]+'
+message = "API key appears hardcoded"
+fix = "Load credentials from environment"
+
+[[rules]]
+code = "missing-errors"
+severity = "medium"
+pattern = 'error handling\s+missing'
+message = "Error handling is missing"
+fix = "Show exception handling"
+
+[[rules]]
+code = "old-import"
+severity = "low"
+pattern = 'old_import\s+true'
+message = "Outdated import noted"
+fix = "Update SDK import path"

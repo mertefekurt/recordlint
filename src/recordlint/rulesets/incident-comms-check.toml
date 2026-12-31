@@ -1,0 +1,26 @@
+description = "Validate incident communication drafts for impact, ETA, and owner clarity."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "incident update impact unknown eta missing owner none"
+passing_example = "incident update impact 420 users eta 30m owner support-lead"
+
+[[rules]]
+code = "unknown-impact"
+severity = "high"
+pattern = 'impact\s+(unknown|missing|none)'
+message = "Impact is not clear"
+fix = "State affected users, tenants, or functions"
+
+[[rules]]
+code = "missing-eta"
+severity = "medium"
+pattern = 'eta\s+(missing|unknown|none)'
+message = "ETA is missing"
+fix = "Provide next update time or recovery estimate"
+
+[[rules]]
+code = "ownerless-update"
+severity = "low"
+pattern = 'owner\s+(none|unknown|missing)'
+message = "Communication owner is missing"
+fix = "Assign a comms owner"

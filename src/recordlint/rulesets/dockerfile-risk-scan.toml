@@ -1,0 +1,26 @@
+description = "Scan Dockerfile snippets for root users, latest tags, and unpinned installs."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "FROM python:latest RUN pip install flask USER root"
+passing_example = "FROM python:3.11-slim RUN pip install flask==3.0.0 USER app"
+
+[[rules]]
+code = "latest-tag"
+severity = "high"
+pattern = '\bFROM\b.+:latest\b'
+message = "Base image uses latest tag"
+fix = "Pin base image version or digest"
+
+[[rules]]
+code = "root-user"
+severity = "medium"
+pattern = '\bUSER\s+root\b'
+message = "Container runs as root"
+fix = "Use a non-root runtime user"
+
+[[rules]]
+code = "unpinned-pip"
+severity = "low"
+pattern = '\bpip install\s+[a-zA-Z0-9_-]+(\s|$)'
+message = "Pip dependency may be unpinned"
+fix = "Pin runtime dependencies or use a lockfile"

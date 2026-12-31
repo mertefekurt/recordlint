@@ -1,0 +1,26 @@
+description = "Audit AI feedback loops for consent, sampling, and human review gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "collect thumbs_down consent missing sample all human_review none"
+passing_example = "collect thumbs_down consent recorded sample 10% human_review weekly"
+
+[[rules]]
+code = "missing-consent"
+severity = "high"
+pattern = 'consent\s+(missing|none|unknown)'
+message = "Feedback consent unclear"
+fix = "Document consent basis"
+
+[[rules]]
+code = "sample-all"
+severity = "medium"
+pattern = 'sample\s+all'
+message = "All feedback is sampled"
+fix = "Justify full capture or sample down"
+
+[[rules]]
+code = "missing-review"
+severity = "low"
+pattern = 'human_review\s+(none|missing|unknown)'
+message = "Human review cadence missing"
+fix = "Define review cadence"

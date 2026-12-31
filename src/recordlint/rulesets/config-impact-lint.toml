@@ -1,0 +1,26 @@
+description = "Score risky configuration diffs before deployment."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "timeout changed from 30s to 1s cache disabled feature enabled for all"
+passing_example = "timeout changed from 30s to 35s cache ttl adjusted from 300 to 360"
+
+[[rules]]
+code = "sharp-timeout-change"
+severity = "high"
+pattern = '\btimeout.{0,30}\b(1s|0s|disabled)\b'
+message = "Timeout changed to a risky value"
+fix = "Run load and rollback checks before deploy"
+
+[[rules]]
+code = "cache-disabled"
+severity = "medium"
+pattern = '\bcache\s*[:=]?\s*disabled\b'
+message = "Cache appears disabled"
+fix = "Estimate load impact and warmup behavior"
+
+[[rules]]
+code = "global-feature-enable"
+severity = "low"
+pattern = '\b(enabled for all|rollout\s*[:=]\s*100)\b'
+message = "Feature appears globally enabled"
+fix = "Confirm staged rollout and monitoring"

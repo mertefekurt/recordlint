@@ -1,0 +1,26 @@
+description = "Review assistant response style specs for verbosity, refusal, and escalation gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "verbosity unknown refusal missing escalation none"
+passing_example = "verbosity concise refusal policy-aware escalation human"
+
+[[rules]]
+code = "missing-refusal"
+severity = "high"
+pattern = 'refusal\s+(missing|none|unknown)'
+message = "Refusal handling missing"
+fix = "Define refusal style"
+
+[[rules]]
+code = "unknown-verbosity"
+severity = "medium"
+pattern = 'verbosity\s+(unknown|missing|none)'
+message = "Verbosity target missing"
+fix = "Define answer length target"
+
+[[rules]]
+code = "missing-escalation"
+severity = "low"
+pattern = 'escalation\s+(none|missing|unknown)'
+message = "Escalation behavior missing"
+fix = "Define when to hand off"

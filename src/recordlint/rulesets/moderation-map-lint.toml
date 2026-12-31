@@ -1,0 +1,26 @@
+description = "Check moderation policy maps for missing categories and escalation gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "category self-harm action missing human_review none appeal unknown"
+passing_example = "category self-harm action escalate human_review required appeal documented"
+
+[[rules]]
+code = "missing-action"
+severity = "high"
+pattern = '\baction\s*(missing|none|null)\b'
+message = "Policy category has no action"
+fix = "Declare block, allow, escalate, or transform behavior"
+
+[[rules]]
+code = "missing-human-review"
+severity = "medium"
+pattern = '\bhuman_review\s*(none|missing|null)\b'
+message = "Human review path is missing"
+fix = "Define escalation criteria and owner"
+
+[[rules]]
+code = "unknown-appeal"
+severity = "low"
+pattern = '\bappeal\s*(unknown|missing|null)\b'
+message = "Appeal path is unclear"
+fix = "Document user appeal or review process"

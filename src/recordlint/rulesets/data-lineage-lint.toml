@@ -1,0 +1,26 @@
+description = "Check lightweight data lineage manifests for ownership and freshness gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "dataset customer_features upstream: unknown owner: none freshness: missing pii: yes"
+passing_example = "dataset daily_orders upstream orders_raw owner data-platform freshness 24h"
+
+[[rules]]
+code = "unknown-upstream"
+severity = "high"
+pattern = '\bupstream\s*[:=]\s*(unknown|none|null)\b'
+message = "Dataset upstream is unknown"
+fix = "Document upstream source and dependency owner"
+
+[[rules]]
+code = "missing-freshness"
+severity = "medium"
+pattern = '\b(freshness\s*[:=]\s*(missing|none|null)|freshness missing)\b'
+message = "Freshness expectation is missing"
+fix = "Declare expected update interval and alert threshold"
+
+[[rules]]
+code = "pii-without-owner"
+severity = "low"
+pattern = '\bpii\s*[:=]\s*(yes|true)\b(?!.*owner\s*[:=]\s*[a-z])'
+message = "PII dataset may lack ownership"
+fix = "Verify data owner and access review path"

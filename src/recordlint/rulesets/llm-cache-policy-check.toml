@@ -1,0 +1,26 @@
+description = "Check LLM response cache policies for privacy, TTL, and key-scope gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "cache enabled ttl none pii true scope global"
+passing_example = "cache enabled ttl 1h pii false scope tenant"
+
+[[rules]]
+code = "no-ttl"
+severity = "high"
+pattern = 'ttl\s+(none|missing|unknown)'
+message = "Cache TTL missing"
+fix = "Set cache TTL"
+
+[[rules]]
+code = "pii-cache"
+severity = "medium"
+pattern = 'pii\s+true'
+message = "PII may be cached"
+fix = "Disable or isolate sensitive caching"
+
+[[rules]]
+code = "global-scope"
+severity = "low"
+pattern = 'scope\s+global'
+message = "Cache scope is global"
+fix = "Use tenant or user scoped keys"

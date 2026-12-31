@@ -1,0 +1,26 @@
+description = "Audit lead routing rules for owner gaps, region mismatch, and fallback behavior."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "region EMEA owner none fallback missing territory mismatch"
+passing_example = "region EMEA owner sales-emea fallback inbound-queue"
+
+[[rules]]
+code = "missing-owner"
+severity = "high"
+pattern = 'owner\s+(none|missing|unknown)'
+message = "Lead owner missing"
+fix = "Assign route owner"
+
+[[rules]]
+code = "missing-fallback"
+severity = "medium"
+pattern = 'fallback\s+(missing|none|unknown)'
+message = "Fallback route missing"
+fix = "Add fallback queue"
+
+[[rules]]
+code = "territory-mismatch"
+severity = "low"
+pattern = 'territory\s+mismatch'
+message = "Territory mismatch detected"
+fix = "Verify territory mapping"

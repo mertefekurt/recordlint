@@ -1,0 +1,26 @@
+description = "Audit prompt variables for undeclared, unused, and sensitive placeholders."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "uses {ssn} declared missing unused customer_name"
+passing_example = "uses {ticket_id} declared ticket_id unused none"
+
+[[rules]]
+code = "sensitive-placeholder"
+severity = "high"
+pattern = '\{(ssn|password|token|secret)\}'
+message = "Sensitive placeholder detected"
+fix = "Avoid sensitive prompt variables"
+
+[[rules]]
+code = "declared-missing"
+severity = "medium"
+pattern = 'declared\s+missing'
+message = "Variable declaration missing"
+fix = "Declare all variables"
+
+[[rules]]
+code = "unused-variable"
+severity = "low"
+pattern = 'unused\s+(?!none\b)\w+'
+message = "Unused variable present"
+fix = "Remove stale prompt variable"

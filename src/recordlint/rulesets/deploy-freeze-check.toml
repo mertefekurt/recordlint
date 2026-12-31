@@ -1,0 +1,26 @@
+description = "Check deployment plans for freeze windows, approvals, and rollback readiness."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "deploy friday 18:00 freeze active approval missing rollback unknown"
+passing_example = "deploy tuesday 10:00 freeze clear approval change-board rollback documented"
+
+[[rules]]
+code = "freeze-active"
+severity = "high"
+pattern = '\bfreeze active\b'
+message = "Deployment overlaps a freeze window"
+fix = "Get exception approval or reschedule"
+
+[[rules]]
+code = "missing-approval"
+severity = "medium"
+pattern = '\bapproval\s*(missing|none|null)\b'
+message = "Approval is missing"
+fix = "Record approver and change ticket"
+
+[[rules]]
+code = "unknown-rollback"
+severity = "low"
+pattern = '\brollback\s*(unknown|missing|none)\b'
+message = "Rollback readiness is unclear"
+fix = "Attach rollback plan and owner"

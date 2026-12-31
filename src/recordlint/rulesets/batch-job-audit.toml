@@ -1,0 +1,26 @@
+description = "Check batch job configs for retries, checkpoints, and duplicate safety."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "nightly import retry forever checkpoint none dedupe missing"
+passing_example = "nightly import retry 3 checkpoint hourly dedupe job_run_id"
+
+[[rules]]
+code = "retry-forever"
+severity = "high"
+pattern = '\bretry forever|retries\s*unlimited\b'
+message = "Retry policy is unbounded"
+fix = "Use bounded retries with alerting"
+
+[[rules]]
+code = "missing-checkpoint"
+severity = "medium"
+pattern = '\bcheckpoint\s*(none|missing|null)\b'
+message = "Checkpointing is missing"
+fix = "Add checkpoint or resume behavior"
+
+[[rules]]
+code = "missing-dedupe"
+severity = "low"
+pattern = '\bdedupe\s*(missing|none|null)\b'
+message = "Duplicate handling is unclear"
+fix = "Define idempotency or dedupe keys"

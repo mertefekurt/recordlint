@@ -1,0 +1,26 @@
+description = "Review prompt change logs for eval, owner, and rollback evidence."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "changed system prompt eval missing owner unknown rollback none"
+passing_example = "changed system prompt eval run-42 owner ai-platform rollback previous_prompt_v3"
+
+[[rules]]
+code = "missing-eval"
+severity = "high"
+pattern = '\beval\s*(missing|none|null)\b'
+message = "Prompt change lacks eval evidence"
+fix = "Attach eval run or regression summary"
+
+[[rules]]
+code = "unknown-owner"
+severity = "medium"
+pattern = '\bowner\s*(unknown|none|null)\b'
+message = "Prompt owner is missing"
+fix = "Assign an owner for production prompt behavior"
+
+[[rules]]
+code = "missing-rollback"
+severity = "low"
+pattern = '\brollback\s*(none|missing|null)\b'
+message = "Rollback path is missing"
+fix = "Record previous prompt version or revert command"

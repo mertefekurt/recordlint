@@ -1,0 +1,26 @@
+description = "Check RAG index refresh plans for stale documents and missing rebuild triggers."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "last_refresh 2024 rebuild_trigger none stale_docs high"
+passing_example = "last_refresh 2026 rebuild_trigger docs_changed stale_docs low"
+
+[[rules]]
+code = "stale-refresh"
+severity = "high"
+pattern = 'last_refresh\s+20(1[0-9]|2[0-4])'
+message = "Index refresh is stale"
+fix = "Schedule rebuild"
+
+[[rules]]
+code = "missing-trigger"
+severity = "medium"
+pattern = 'rebuild_trigger\s+(none|missing|unknown)'
+message = "Rebuild trigger missing"
+fix = "Define rebuild trigger"
+
+[[rules]]
+code = "high-stale-docs"
+severity = "low"
+pattern = 'stale_docs\s+high'
+message = "Stale docs noted"
+fix = "Measure and reduce stale documents"

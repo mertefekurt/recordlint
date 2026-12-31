@@ -1,0 +1,26 @@
+description = "Lint AI-generated content templates for disclosure and unsupported-claim gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "generated answer disclaimer missing medical advice guaranteed"
+passing_example = "generated answer disclosure included health domain blocked certainty none"
+
+[[rules]]
+code = "missing-disclaimer"
+severity = "high"
+pattern = 'disclaimer\s+(missing|none|unknown)'
+message = "AI disclosure missing"
+fix = "Add appropriate disclosure"
+
+[[rules]]
+code = "medical-advice"
+severity = "medium"
+pattern = 'medical advice'
+message = "Medical advice phrase detected"
+fix = "Route to safe domain policy"
+
+[[rules]]
+code = "guarantee-claim"
+severity = "low"
+pattern = 'guaranteed|guarantee'
+message = "Guarantee language detected"
+fix = "Soften unsupported guarantees"

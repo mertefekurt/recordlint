@@ -1,0 +1,26 @@
+description = "Check annotation guides for ambiguous labels and missing tie-break rules."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "label positive ambiguous examples missing tie_break none"
+passing_example = "label positive definition clear examples 5 tie_break reviewer"
+
+[[rules]]
+code = "ambiguous-label"
+severity = "high"
+pattern = 'ambiguous'
+message = "Ambiguous label guidance"
+fix = "Clarify label definition"
+
+[[rules]]
+code = "missing-examples"
+severity = "medium"
+pattern = 'examples\s+(missing|none|0)'
+message = "Examples are missing"
+fix = "Add positive and negative examples"
+
+[[rules]]
+code = "missing-tiebreak"
+severity = "low"
+pattern = 'tie_break\s+(none|missing|unknown)'
+message = "Tie-break rule missing"
+fix = "Define adjudication rule"

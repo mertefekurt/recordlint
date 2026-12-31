@@ -1,0 +1,26 @@
+description = "Spot flaky LLM eval cases from repeated run notes."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "case auth-17 pass fail pass variance high judge disagreement"
+passing_example = "case auth-17 pass pass pass variance low judge stable"
+
+[[rules]]
+code = "pass-fail-mix"
+severity = "high"
+pattern = '\bpass\b.{0,40}\bfail\b|\bfail\b.{0,40}\bpass\b'
+message = "Case has mixed pass/fail outcomes"
+fix = "Inspect nondeterminism, judge criteria, and retrieval state"
+
+[[rules]]
+code = "high-variance"
+severity = "medium"
+pattern = '\bvariance\s*high\b'
+message = "Score variance is high"
+fix = "Increase repetitions or stabilize inputs"
+
+[[rules]]
+code = "judge-disagreement"
+severity = "low"
+pattern = '\bjudge disagreement\b'
+message = "Judges disagree"
+fix = "Review rubric and adjudicate borderline cases"

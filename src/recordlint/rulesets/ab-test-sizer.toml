@@ -1,0 +1,26 @@
+description = "Audit experiment plans for underpowered A/B tests and weak guardrails."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "traffic 100 baseline 5% mde 1% guardrail none runtime unknown"
+passing_example = "traffic 50000 baseline 5% mde 10% guardrail latency,p95 runtime 14d"
+
+[[rules]]
+code = "tiny-traffic"
+severity = "high"
+pattern = '\btraffic\s*(100|[1-9][0-9])\b'
+message = "Traffic looks too small for an experiment"
+fix = "Estimate sample size before launch"
+
+[[rules]]
+code = "missing-guardrail"
+severity = "medium"
+pattern = '\bguardrail\s*(none|missing|null)\b'
+message = "Guardrail metrics are missing"
+fix = "Add latency, cost, safety, or churn guardrails"
+
+[[rules]]
+code = "unknown-runtime"
+severity = "low"
+pattern = '\bruntime\s*(unknown|missing|null)\b'
+message = "Experiment duration is unknown"
+fix = "Declare planned runtime and stopping rule"

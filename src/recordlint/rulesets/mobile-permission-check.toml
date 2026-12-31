@@ -1,0 +1,26 @@
+description = "Audit mobile app permission notes for broad access and missing justification."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "permission location_always justification missing background true"
+passing_example = "permission location_when_in_use justification nearby stores background false"
+
+[[rules]]
+code = "missing-justification"
+severity = "high"
+pattern = 'justification\s+(missing|none|unknown)'
+message = "Permission justification missing"
+fix = "State user-facing reason"
+
+[[rules]]
+code = "always-location"
+severity = "medium"
+pattern = 'location_always'
+message = "Always location permission requested"
+fix = "Prefer when-in-use if possible"
+
+[[rules]]
+code = "background-enabled"
+severity = "low"
+pattern = 'background\s+true'
+message = "Background behavior enabled"
+fix = "Verify need and disclosure"

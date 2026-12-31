@@ -1,0 +1,26 @@
+description = "Audit product funnel events for ordering, ownership, and conversion gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "event signup_started owner unknown next_event missing order undefined"
+passing_example = "event signup_started owner growth next_event signup_completed order 1"
+
+[[rules]]
+code = "unknown-owner"
+severity = "high"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Event owner missing"
+fix = "Assign analytics owner"
+
+[[rules]]
+code = "missing-next-event"
+severity = "medium"
+pattern = 'next_event\s+(missing|none|unknown)'
+message = "Next funnel event missing"
+fix = "Define funnel transition"
+
+[[rules]]
+code = "undefined-order"
+severity = "low"
+pattern = 'order\s+(undefined|missing|none)'
+message = "Event order missing"
+fix = "Number funnel stages"

@@ -1,0 +1,26 @@
+description = "Check AI workflow configs for human review thresholds and escalation logic."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "confidence_threshold none escalation missing reviewer unknown"
+passing_example = "confidence_threshold 0.75 escalation support reviewer qa-team"
+
+[[rules]]
+code = "missing-threshold"
+severity = "high"
+pattern = 'confidence_threshold\s+(none|missing|unknown)'
+message = "Review threshold missing"
+fix = "Set confidence threshold"
+
+[[rules]]
+code = "missing-escalation"
+severity = "medium"
+pattern = 'escalation\s+(missing|none|unknown)'
+message = "Escalation missing"
+fix = "Define escalation target"
+
+[[rules]]
+code = "unknown-reviewer"
+severity = "low"
+pattern = 'reviewer\s+(unknown|none|missing)'
+message = "Reviewer unclear"
+fix = "Assign review queue"

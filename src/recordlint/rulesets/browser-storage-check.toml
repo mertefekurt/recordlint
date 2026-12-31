@@ -1,0 +1,26 @@
+description = "Check frontend storage usage for sensitive data and expiry gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "localStorage token expiry none pii true"
+passing_example = "sessionStorage nonce expiry 15m pii false"
+
+[[rules]]
+code = "token-storage"
+severity = "high"
+pattern = 'localStorage\s+token'
+message = "Token stored in localStorage"
+fix = "Use secure cookie or safer storage"
+
+[[rules]]
+code = "no-expiry"
+severity = "medium"
+pattern = 'expiry\s+(none|missing|unknown)'
+message = "Expiry missing"
+fix = "Define expiry"
+
+[[rules]]
+code = "pii-storage"
+severity = "low"
+pattern = 'pii\s+true'
+message = "PII stored client-side"
+fix = "Minimize and protect stored data"

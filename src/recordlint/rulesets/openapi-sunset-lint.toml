@@ -1,0 +1,26 @@
+description = "Lint API deprecation notes for sunset, replacement, and migration gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "deprecated /v1/search sunset missing replacement none"
+passing_example = "deprecated /v1/search sunset 2026-12-31 replacement /v2/search migration guide linked"
+
+[[rules]]
+code = "missing-sunset"
+severity = "high"
+pattern = '\bsunset\s*(missing|none|null)\b'
+message = "Sunset date is missing"
+fix = "Add a clear removal date"
+
+[[rules]]
+code = "missing-replacement"
+severity = "medium"
+pattern = '\breplacement\s*(none|missing|null)\b'
+message = "Replacement endpoint is missing"
+fix = "Document the supported migration target"
+
+[[rules]]
+code = "no-migration-guide"
+severity = "low"
+pattern = '\bmigration guide\s*(missing|none|null)\b'
+message = "Migration guide is missing"
+fix = "Link a migration guide or compatibility notes"

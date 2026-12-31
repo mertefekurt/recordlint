@@ -1,0 +1,26 @@
+description = "Find tenant and user isolation risks in cache key designs."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "cache key /account/settings tenant missing user missing shared true"
+passing_example = "cache key tenant:{tenant_id}:user:{user_id}:settings shared false ttl 300"
+
+[[rules]]
+code = "missing-tenant"
+severity = "high"
+pattern = '\btenant\s*(missing|none|null)\b'
+message = "Tenant dimension is missing"
+fix = "Include tenant or workspace ID in the cache key"
+
+[[rules]]
+code = "missing-user"
+severity = "medium"
+pattern = '\buser\s*(missing|none|null)\b'
+message = "User dimension may be missing"
+fix = "Include user ID for personalized responses"
+
+[[rules]]
+code = "shared-cache"
+severity = "low"
+pattern = '\bshared\s*true\b'
+message = "Shared cache is enabled"
+fix = "Confirm response is safe for shared caching"

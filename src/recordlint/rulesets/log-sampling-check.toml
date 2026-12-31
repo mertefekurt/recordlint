@@ -1,0 +1,26 @@
+description = "Check log sampling plans for rare-error loss and missing audit streams."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "sample_rate 1% audit none rare_errors lost"
+passing_example = "sample_rate 25% audit retained rare_errors always_keep"
+
+[[rules]]
+code = "rare-errors-lost"
+severity = "high"
+pattern = 'rare_errors\s+lost'
+message = "Rare errors may be dropped"
+fix = "Always keep error classes"
+
+[[rules]]
+code = "missing-audit"
+severity = "medium"
+pattern = 'audit\s+(none|missing|unknown)'
+message = "Audit stream missing"
+fix = "Retain audit logs separately"
+
+[[rules]]
+code = "low-sample"
+severity = "low"
+pattern = 'sample_rate\s+1%'
+message = "Sample rate is low"
+fix = "Verify debugging needs"

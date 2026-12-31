@@ -1,0 +1,26 @@
+description = "Check escalation matrices for owner, backup, and severity routing gaps."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "severity p0 owner unknown backup none path missing"
+passing_example = "severity p0 owner platform backup sre-manager path pager"
+
+[[rules]]
+code = "unknown-owner"
+severity = "high"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Owner is missing"
+fix = "Assign primary owner"
+
+[[rules]]
+code = "missing-backup"
+severity = "medium"
+pattern = 'backup\s+(none|missing|unknown)'
+message = "Backup is missing"
+fix = "Assign backup path"
+
+[[rules]]
+code = "missing-path"
+severity = "low"
+pattern = 'path\s+(missing|none|unknown)'
+message = "Escalation path missing"
+fix = "Document page or contact route"

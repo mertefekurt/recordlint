@@ -1,0 +1,26 @@
+description = "Detect OAuth scope creep in app manifest changes."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "endpoint", "service", "job", "route", "event"]
+failing_example = "added scope admin:write offline_access users:read billing:write"
+passing_example = "added scope profile:read email:read"
+
+[[rules]]
+code = "admin-scope"
+severity = "high"
+pattern = '\b(admin|owner|root)[\w:-]*\b'
+message = "Administrative scope requested"
+fix = "Require security review and explicit business justification"
+
+[[rules]]
+code = "write-scope"
+severity = "medium"
+pattern = '\b[\w:-]*:write\b'
+message = "Write scope requested"
+fix = "Confirm least privilege and limit the token audience"
+
+[[rules]]
+code = "offline-access"
+severity = "low"
+pattern = '\boffline_access\b'
+message = "Long-lived access requested"
+fix = "Document refresh-token storage and rotation controls"

@@ -1,0 +1,26 @@
+description = "Audit release rollback plans for trigger, owner, and data safety details."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "path", "service", "endpoint", "field", "event"]
+failing_example = "rollback trigger missing owner unknown data_loss possible"
+passing_example = "rollback trigger p95_error owner platform data_loss none"
+
+[[rules]]
+code = "missing-trigger"
+severity = "high"
+pattern = 'trigger\s+(missing|none|unknown)'
+message = "Rollback trigger is missing"
+fix = "Define measurable rollback trigger"
+
+[[rules]]
+code = "unknown-owner"
+severity = "medium"
+pattern = 'owner\s+(unknown|none|missing)'
+message = "Rollback owner is missing"
+fix = "Name rollback decision owner"
+
+[[rules]]
+code = "data-loss-risk"
+severity = "low"
+pattern = 'data_loss\s+(possible|unknown)'
+message = "Data loss risk is unclear"
+fix = "Document data safety constraints"

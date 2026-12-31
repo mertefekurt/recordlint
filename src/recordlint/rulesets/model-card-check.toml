@@ -1,0 +1,26 @@
+description = "Lint model cards for missing evaluation, limitations, and intended-use sections."
+text_fields = ["text", "content", "description", "summary", "body", "notes", "message"]
+subject_fields = ["id", "name", "service", "dataset", "route", "metric", "field", "path"]
+failing_example = "# Model Card\nAccuracy 92%. Limitations missing. Intended use unknown."
+passing_example = "# Model Card\n## Intended use\n## Evaluation\n## Limitations\n## Safety considerations"
+
+[[rules]]
+code = "missing-limitations"
+severity = "high"
+pattern = '\b(limitations missing|no limitations|known limitations unknown)\b'
+message = "Limitations section is missing"
+fix = "Document failure modes and boundaries"
+
+[[rules]]
+code = "missing-evaluation"
+severity = "medium"
+pattern = '\b(no eval|evaluation missing|metrics missing)\b'
+message = "Evaluation details are missing"
+fix = "Add dataset, metric, and benchmark context"
+
+[[rules]]
+code = "intended-use-unknown"
+severity = "low"
+pattern = '\b(intended use unknown|usage unknown)\b'
+message = "Intended use is unclear"
+fix = "Define supported and unsupported use cases"
